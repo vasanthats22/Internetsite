@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    /* ================= SPEED SECTION ================= */
+.speed-section{
+  background:#020617;
+  text-align:center;
+}
+
+.speed-title{
+  font-size:2.8rem;
+  margin-bottom:70px;
+}
+
+.speed-wrap{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+}
+
+.speed-card{
+  background:#0f172a;
+  padding:45px 30px;
+  border-radius:22px;
+  opacity:0;
+  transform:
+    translateY(120px)
+    rotateX(70deg)
+    scale(0.6);
+  transition:all 0.9s cubic-bezier(.17,.67,.3,1.2);
+}
+
+.speed-icon{
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+.speed-card h3{
+  color:#00ffd0;
+  margin-bottom:10px;
+}
+
+.speed-card p{
+  color:#cfd6ff;
+}
+
+/* ACTIVE STATE (VERY VISIBLE) */
+.speed-card.active{
+  opacity:1;
+  transform:
+    translateY(0)
+    rotateX(0deg)
+    scale(1);
+}
+
+/* hover effect */
+.speed-card:hover{
+  transform:scale(1.1);
+  box-shadow:0 30px 60px rgba(0,255,200,0.35);
+}
+
+/* responsive */
+@media(max-width:1000px){
+  .speed-wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .speed-wrap{grid-template-columns:1fr}
+}
+
+  </style>
+</head>
+<body>
+  <section class="speed-section">
+  <h2 class="speed-title">Why Our Internet Feels Faster</h2>
+
+  <div class="speed-wrap">
+    <div class="speed-card">
+      <div class="speed-icon">⚡</div>
+      <h3>Instant Load</h3>
+      <p>Websites open instantly without delay.</p>
+    </div>
+
+    <div class="speed-card">
+      <div class="speed-icon">🎮</div>
+      <h3>Zero Lag Gaming</h3>
+      <p>Low ping for real-time gaming.</p>
+    </div>
+
+    <div class="speed-card">
+      <div class="speed-icon">🎥</div>
+      <h3>Smooth Streaming</h3>
+      <p>4K videos play without buffering.</p>
+    </div>
+
+    <div class="speed-card">
+      <div class="speed-icon">☁️</div>
+      <h3>Cloud Ready</h3>
+      <p>Perfect for work and cloud apps.</p>
+    </div>
+  </div>
+</section>
+<script>
+const speedCards = document.querySelectorAll('.speed-card');
+
+const speedObserver = new IntersectionObserver(entries=>{
+  entries.forEach((entry,index)=>{
+    if(entry.isIntersecting){
+      setTimeout(()=>{
+        entry.target.classList.add('active');
+      }, index * 200); // stagger effect
+    }
+  });
+},{threshold:0.3});
+
+speedCards.forEach(card=>speedObserver.observe(card));
+</script>
+
+</body>
+</html>
